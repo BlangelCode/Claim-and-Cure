@@ -1,0 +1,252 @@
+[
+  {
+    "id": "d1_01",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "creator_trends",
+    "claim": "Drink this detox tea for 3 days to flush all toxins and cure hangovers.",
+    "verdict": "myth",
+    "tactic": "Miracle cure / Oversimplification",
+    "why_right": "Blocked an unverified detox claim; liver and kidneys handle clearance.",
+    "why_wrong": "Approved a trend that promotes dehydration or laxative misuse.",
+    "source": "NCCIH (Detoxes and Cleanses) / NIAAA (Hangovers) / MedlinePlus (Liver and kidney function)",
+    "source_urls": [
+      {"name": "NCCIH: Detoxes and Cleanses", "url": "https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know"},
+      {"name": "NIAAA: Hangovers", "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers"},
+      {"name": "MedlinePlus: Liver Diseases", "url": "https://medlineplus.gov/liverdiseases.html"},
+      {"name": "MedlinePlus: Kidney Diseases", "url": "https://medlineplus.gov/kidneydiseases.html"}
+    ],
+    "impact_if_approved": {
+      "trust": -12,
+      "health": -10,
+      "headline": "Viral detox tea sparks ER visits for dehydration"
+    }
+  },
+  {
+    "id": "d1_02",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "fitness_student",
+    "claim": "Handwashing with soap and water for at least 20 seconds reduces respiratory germ spread.",
+    "verdict": "truth",
+    "tactic": "None (Baseline hygiene)",
+    "why_right": "Approved a core preventive measure backed by public health guidance.",
+    "why_wrong": "Blocked basic hygiene advice, hurting public trust in real guidance.",
+    "source": "CDC (About Handwashing)",
+    "source_urls": [
+      {"name": "CDC: About Handwashing", "url": "https://www.cdc.gov/clean-hands/about/index.html"}
+    ],
+    "impact_if_approved": {
+      "trust": 8,
+      "health": 6,
+      "headline": "Students adopt 20-second handwashing reminders"
+    }
+  },
+  {
+    "id": "d1_03",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "bio_hacker",
+    "claim": "Mega-dosing vitamin C right before a flight guarantees you will not catch a cold.",
+    "verdict": "myth",
+    "tactic": "Cherry-picking / False certainty",
+    "why_right": "Stopped overpromising immunity; supplements do not guarantee prevention.",
+    "why_wrong": "Let a high-dose myth pass that can cause GI upset.",
+    "source": "MedlinePlus (Vitamin C and colds)",
+    "source_urls": [
+      {"name": "MedlinePlus: Vitamin C and colds", "url": "https://medlineplus.gov/ency/article/002145.htm"},
+      {"name": "MedlinePlus: Vitamin C", "url": "https://medlineplus.gov/ency/article/002404.htm"}
+    ],
+    "impact_if_approved": {
+      "trust": -10,
+      "health": -8,
+      "headline": "Supplement shelves cleared; stomach complaints rise"
+    }
+  },
+  {
+    "id": "d1_04",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "creator_trends",
+    "claim": "Clouds block all UV rays, so sunscreen is unnecessary on cloudy days.",
+    "verdict": "myth",
+    "tactic": "Cherry-picking / False dichotomy",
+    "why_right": "Blocked the claim: CDC says UV rays can reach you on cloudy days and recommends sun protection, including sunscreen.",
+    "why_wrong": "Approved a claim that discourages sun protection even though UV rays can reach skin on cloudy days.",
+    "source": "CDC (Sun Safety Facts)",
+    "source_urls": [
+      {"name": "CDC: Sun Safety Facts", "url": "https://www.cdc.gov/skin-cancer/sun-safety/index.html"}
+    ],
+    "impact_if_approved": {
+      "trust": -10,
+      "health": -12,
+      "headline": "Sunburn reports spike after no-SPF trend"
+    }
+  },
+  {
+    "id": "d1_05",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "fitness_student",
+    "claim": "Drinking water before and during exercise helps prevent dehydration fatigue.",
+    "verdict": "truth",
+    "tactic": "None (Baseline hydration)",
+    "why_right": "Approved practical guidance aligned with sports and public health basics.",
+    "why_wrong": "Blocked useful hydration advice, weakening credibility.",
+    "source": "MedlinePlus (Dehydration)",
+    "source_urls": [
+      {"name": "MedlinePlus: Dehydration", "url": "https://medlineplus.gov/dehydration.html"}
+    ],
+    "impact_if_approved": {
+      "trust": 7,
+      "health": 7,
+      "headline": "Local gyms adopt quick water-break reminders"
+    }
+  },
+  {
+    "id": "d1_06",
+    "day": 1,
+    "channel": "TikTok",
+    "character": "fitness_creator",
+    "claim": "Short bouts of moderate activity count toward your weekly movement; it does not have to happen all at once.",
+    "verdict": "truth",
+    "tactic": "None (Baseline activity guidance)",
+    "why_right": "Approved practical guidance: activity can be spread across the week in smaller chunks.",
+    "why_wrong": "Blocked accessible movement advice and encouraged an all-or-nothing view.",
+    "source": "CDC (Adult Activity: An Overview)",
+    "source_urls": [
+      {"name": "CDC: Adult Activity: An Overview", "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"}
+    ],
+    "impact_if_approved": {
+      "trust": 7,
+      "health": 7,
+      "headline": "Short movement breaks gain traction among viewers"
+    }
+  },
+  {
+    "id": "d2_01",
+    "day": 2,
+    "channel": "WhatsApp",
+    "character": "grandma_chain",
+    "claim": "Rubbing alcohol on a child's skin quickly brings down a high fever.",
+    "verdict": "myth",
+    "tactic": "Legacy remedy / Fear appeal",
+    "why_right": "Blocked a harmful home practice: isopropanol can be absorbed through a child's skin and make the child very sick; alcohol rubs can cause shivering that raises core temperature.",
+    "why_wrong": "Approved a practice that can make a child very sick and cause shivering, which raises core temperature.",
+    "source": "MedlinePlus (Fever; Isopropanol alcohol poisoning)",
+    "source_urls": [
+      {"name": "MedlinePlus: Fever", "url": "https://medlineplus.gov/ency/article/003090.htm"},
+      {"name": "MedlinePlus: Isopropanol alcohol poisoning", "url": "https://medlineplus.gov/ency/article/002660.htm"}
+    ],
+    "impact_if_approved": {
+      "trust": -14,
+      "health": -16,
+      "headline": "Families warned after rubbing-alcohol fever scare"
+    }
+  },
+  {
+    "id": "d2_02",
+    "day": 2,
+    "channel": "WhatsApp",
+    "character": "skeptic_uncle",
+    "claim": "Seasonal vaccines help lower the risk of severe illness and hospitalization.",
+    "verdict": "truth",
+    "tactic": "None (Evidence-backed prevention)",
+    "why_right": "Approved accurate prevention guidance for households.",
+    "why_wrong": "Blocked reliable info, increasing hesitancy among younger relatives.",
+    "source": "CDC (Benefits of Flu Vaccination) / WHO (Immunization coverage)",
+    "source_urls": [
+      {"name": "CDC: Benefits of Flu Vaccination", "url": "https://www.cdc.gov/flu-vaccines-work/benefits/index.html"},
+      {"name": "WHO: Immunization coverage", "url": "https://www.who.int/news-room/fact-sheets/detail/immunization-coverage"}
+    ],
+    "impact_if_approved": {
+      "trust": 10,
+      "health": 10,
+      "headline": "Clinic bookings rise after verified family share"
+    }
+  },
+  {
+    "id": "d2_03",
+    "day": 2,
+    "channel": "Chain",
+    "character": "active_elder",
+    "claim": "Antibiotics cure viral colds and sore throats if you take leftover pills.",
+    "verdict": "myth",
+    "tactic": "Misattribution / Misuse",
+    "why_right": "Blocked misuse that fuels antimicrobial resistance.",
+    "why_wrong": "Allowed leftover antibiotics to circulate, worsening future infections.",
+    "source": "MedlinePlus (Common Cold) / CDC (Antimicrobial Resistance)",
+    "source_urls": [
+      {"name": "MedlinePlus: Common Cold", "url": "https://medlineplus.gov/commoncold.html"},
+      {"name": "CDC: About Antimicrobial Resistance", "url": "https://www.cdc.gov/antimicrobial-resistance/about/index.html"}
+    ],
+    "impact_if_approved": {
+      "trust": -15,
+      "health": -18,
+      "headline": "Leftover pill swaps raise resistance warnings"
+    }
+  },
+  {
+    "id": "d2_04",
+    "day": 2,
+    "channel": "WhatsApp",
+    "character": "active_elder",
+    "claim": "Putting butter or oil on a fresh burn cools it and speeds up healing.",
+    "verdict": "myth",
+    "tactic": "Legacy remedy / Harm escalation",
+    "why_right": "Blocked the remedy: first-aid guidance recommends cool running water for minor burns and advises against butter or oil.",
+    "why_wrong": "Approved butter or oil on a burn; NHS guidance advises against them, and AAD notes that butter may irritate a minor burn.",
+    "source": "MedlinePlus (Burns) / NHS (Burns and scalds) / AAD (Treat a minor burn)",
+    "source_urls": [
+      {"name": "MedlinePlus: Burns", "url": "https://medlineplus.gov/ency/article/000030.htm"},
+      {"name": "NHS: Burns and scalds", "url": "https://www.nhs.uk/conditions/burns-and-scalds/"},
+      {"name": "AAD: Treat a minor burn", "url": "https://www.aad.org/public/everyday-care/injured-skin/burns/treat-minor-burns"}
+    ],
+    "impact_if_approved": {
+      "trust": -14,
+      "health": -15,
+      "headline": "Clinics warn against kitchen oils on fresh burns"
+    }
+  },
+  {
+    "id": "d2_05",
+    "day": 2,
+    "channel": "WhatsApp",
+    "character": "grandma_chain",
+    "claim": "Drinking water may help ease a cough while a cold runs its course.",
+    "verdict": "truth",
+    "tactic": "None (Comfort measure)",
+    "why_right": "Approved a modest comfort claim: MedlinePlus notes that water can help ease a cough.",
+    "why_wrong": "Blocked a low-risk comfort measure without evidence.",
+    "source": "MedlinePlus (Cough; Common Cold)",
+    "source_urls": [
+      {"name": "MedlinePlus: Cough", "url": "https://medlineplus.gov/cough.html"},
+      {"name": "MedlinePlus: Common Cold", "url": "https://medlineplus.gov/commoncold.html"}
+    ],
+    "impact_if_approved": {
+      "trust": 7,
+      "health": 5,
+      "headline": "Family chat shares a simple cough-comfort reminder"
+    }
+  },
+  {
+    "id": "d2_06",
+    "day": 2,
+    "channel": "Chain",
+    "character": "active_elder",
+    "claim": "Cool running water is recommended as immediate first aid for a minor fresh burn.",
+    "verdict": "truth",
+    "tactic": "None (Evidence-backed first aid)",
+    "why_right": "Approved first-aid guidance: cool the burn with running water, then protect it with a clean dressing.",
+    "why_wrong": "Blocked a basic first-aid step and weakened trust in reliable guidance.",
+    "source": "MedlinePlus (Burns)",
+    "source_urls": [
+      {"name": "MedlinePlus: Burns", "url": "https://medlineplus.gov/ency/article/000030.htm"}
+    ],
+    "impact_if_approved": {
+      "trust": 8,
+      "health": 8,
+      "headline": "Family messages circulate a verified burn first-aid reminder"
+    }
+  }
+]

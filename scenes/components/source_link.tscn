@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/source_link.gd" id="1_source_link"]
+
+[sub_resource type="StyleBoxFlat" id="LinkStyle"]
+bg_color = Color(0.94, 0.9, 0.82, 1)
+border_color = Color(0.13, 0.1, 0.08, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+
+[node name="SourceLink" type="Button"]
+custom_minimum_size = Vector2(0, 25)
+focus_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("LinkStyle")
+theme_override_styles/hover = SubResource("LinkStyle")
+theme_override_styles/pressed = SubResource("LinkStyle")
+theme_override_styles/focus = SubResource("LinkStyle")
+script = ExtResource("1_source_link")

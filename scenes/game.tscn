@@ -1,0 +1,167 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://scenes/components/stamp_zone.tscn" id="2_zone"]
+[ext_resource type="PackedScene" path="res://scenes/components/character_dialogue.tscn" id="3_character"]
+[ext_resource type="PackedScene" path="res://scenes/components/reference_book.tscn" id="4_book"]
+[ext_resource type="PackedScene" path="res://scenes/components/stamp_tray.tscn" id="5_tray"]
+[ext_resource type="PackedScene" path="res://scenes/components/report_overlay.tscn" id="6_report"]
+
+[sub_resource type="StyleBoxFlat" id="InspectionStyle"]
+bg_color = Color(0.96, 0.94, 0.9, 1)
+border_color = Color(0.13, 0.1, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="DeskStyle"]
+bg_color = Color(0.72, 0.47, 0.33, 1)
+border_color = Color(0.13, 0.1, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.847, 0.82, 0.773, 1)
+mouse_filter = 2
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="MainMargin/MainLayout"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DayLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 23
+text = "DAY 1"
+
+[node name="ProgressLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "CASE 1 / 6"
+
+[node name="HeaderSpacer" type="Control" parent="MainMargin/MainLayout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TrustLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "TRUST 50"
+
+[node name="HealthLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "HEALTH 50"
+
+[node name="InspectionPanel" type="PanelContainer" parent="MainMargin/MainLayout"]
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("InspectionStyle")
+
+[node name="InspectionRow" type="HBoxContainer" parent="MainMargin/MainLayout/InspectionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StampZone" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" instance=ExtResource("2_zone")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CharacterDialogue" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" instance=ExtResource("3_character")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DeskPanel" type="PanelContainer" parent="MainMargin/MainLayout"]
+custom_minimum_size = Vector2(0, 224)
+layout_mode = 2
+theme_override_styles/panel = SubResource("DeskStyle")
+
+[node name="DeskRow" type="HBoxContainer" parent="MainMargin/MainLayout/DeskPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReferenceBook" parent="MainMargin/MainLayout/DeskPanel/DeskRow" instance=ExtResource("4_book")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StampTray" parent="MainMargin/MainLayout/DeskPanel/DeskRow" instance=ExtResource("5_tray")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReportOverlay" parent="." instance=ExtResource("6_report")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,6 @@
+Claim-&-Cure prototype asset inventory
+
+- No external art, audio, fonts, or code assets were added for this prototype.
+- Desk panels, stamps, and portrait placeholders are created from Godot UI controls and GDScript. They are part of this MIT-licensed project.
+- Existing icon.svg is retained as the application icon and is not used as in-game art. Its provenance/license was not established by this change; verify or replace it before public release.
+- Final character sprites are not included. Create original 96x96 pixel art or record each external asset and its license here before use.

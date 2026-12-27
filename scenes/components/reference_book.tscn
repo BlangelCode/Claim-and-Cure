@@ -1,0 +1,171 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/reference_book.gd" id="1_book"]
+
+[sub_resource type="StyleBoxFlat" id="CoverStyle"]
+bg_color = Color(0.71, 0.45, 0.31, 1)
+border_color = Color(0.13, 0.1, 0.08, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 9
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 9
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="PageStyle"]
+bg_color = Color(0.99, 0.98, 0.94, 1)
+border_color = Color(0.19, 0.16, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+content_margin_left = 7.0
+content_margin_top = 6.0
+content_margin_right = 7.0
+content_margin_bottom = 6.0
+
+[node name="ReferenceBook" type="Control"]
+custom_minimum_size = Vector2(620, 220)
+size_flags_horizontal = 3
+script = ExtResource("1_book")
+
+[node name="ClosedCover" type="Button" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -86.0
+offset_right = 115.0
+offset_bottom = 86.0
+focus_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("CoverStyle")
+theme_override_styles/hover = SubResource("CoverStyle")
+theme_override_styles/pressed = SubResource("CoverStyle")
+text = "LIBRO\nCLICK TO OPEN"
+
+[node name="OpenSpread" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PageStyle")
+visible = false
+
+[node name="OpenContent" type="VBoxContainer" parent="OpenSpread"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="BookHeader" type="HBoxContainer" parent="OpenSpread/OpenContent"]
+layout_mode = 2
+
+[node name="BookTitle" type="Label" parent="OpenSpread/OpenContent/BookHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 15
+text = "FIELD REFERENCE"
+
+[node name="CloseBookButton" type="Button" parent="OpenSpread/OpenContent/BookHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "CLOSE"
+
+[node name="BookSpread" type="HBoxContainer" parent="OpenSpread/OpenContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="LeftPage" type="PanelContainer" parent="OpenSpread/OpenContent/BookSpread"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("PageStyle")
+
+[node name="LeftPageContent" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/LeftPage"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LeftPageTitle" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "PAUSE BEFORE YOU STAMP"
+
+[node name="FieldNote" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
+theme_override_font_sizes/font_size = 11
+text = "1. Check the original source.\n\n2. Look for missing context or absolute promises.\n\n3. Separate evidence from anecdotes."
+autowrap_mode = 2
+
+[node name="BookTabs" type="TabContainer" parent="OpenSpread/OpenContent/BookSpread"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="Tactics" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+layout_mode = 2
+
+[node name="TacticsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Tactics"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
+theme_override_font_sizes/font_size = 11
+text = "Watch for miracle-cure promises, false certainty, cherry-picking, fear appeals, and claims that confuse correlation with cause."
+autowrap_mode = 2
+
+[node name="Red Flags" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+layout_mode = 2
+
+[node name="RedFlagsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Red Flags"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
+theme_override_font_sizes/font_size = 11
+text = "Absolute guarantees, pressure to share immediately, missing context, unnamed experts, and an anecdote presented as proof are reasons to pause."
+autowrap_mode = 2
+
+[node name="Health Checks" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+layout_mode = 2
+
+[node name="HealthChecksText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Health Checks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
+theme_override_font_sizes/font_size = 11
+text = "Check the original source, compare more than one reliable public-health reference, and distinguish what is known from what is uncertain."
+autowrap_mode = 2
+
+[node name="Sources" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+layout_mode = 2
+
+[node name="SourceList" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Sources"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
