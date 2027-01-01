@@ -1,65 +1,79 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://c3bht4cevkjrt"]
 
-[ext_resource type="Script" path="res://scripts/reference_book.gd" id="1_book"]
+[ext_resource type="Script" uid="uid://ca4x5aciymhsk" path="res://scripts/reference_book.gd" id="1_book"]
+[ext_resource type="Texture2D" uid="uid://c1t1glkdi7pqy" path="res://assets/table/book.png" id="2_vbq1q"]
 
-[sub_resource type="StyleBoxFlat" id="CoverStyle"]
-bg_color = Color(0.71, 0.45, 0.31, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 4
-corner_radius_top_right = 9
-corner_radius_bottom_left = 4
-corner_radius_bottom_right = 9
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_id3lm"]
+texture = ExtResource("2_vbq1q")
+expand_margin_left = 31.0
+expand_margin_top = 5.0
+expand_margin_right = 31.0
+expand_margin_bottom = 13.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbq1q"]
+texture = ExtResource("2_vbq1q")
+expand_margin_left = 31.0
+expand_margin_top = 5.0
+expand_margin_right = 31.0
+expand_margin_bottom = 13.0
+modulate_color = Color(0.52906674, 0.5290667, 0.5290667, 0.99215686)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wih7f"]
+texture = ExtResource("2_vbq1q")
+expand_margin_left = 31.0
+expand_margin_top = 5.0
+expand_margin_right = 31.0
+expand_margin_bottom = 13.0
+modulate_color = Color(0.7581918, 0.7581918, 0.7581917, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wih7f"]
 
 [sub_resource type="StyleBoxFlat" id="PageStyle"]
-bg_color = Color(0.99, 0.98, 0.94, 1)
-border_color = Color(0.19, 0.16, 0.13, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
 content_margin_left = 7.0
 content_margin_top = 6.0
 content_margin_right = 7.0
 content_margin_bottom = 6.0
+bg_color = Color(0.99, 0.98, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.19, 0.16, 0.13, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[node name="ReferenceBook" type="Control"]
+[node name="ReferenceBook" type="Control" unique_id=285951818]
 custom_minimum_size = Vector2(620, 220)
+layout_mode = 3
+anchors_preset = 0
 size_flags_horizontal = 3
 script = ExtResource("1_book")
 
-[node name="ClosedCover" type="Button" parent="."]
+[node name="ClosedCover" type="Button" parent="." unique_id=920871309]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -115.0
-offset_top = -86.0
+offset_top = -111.0
 offset_right = 115.0
-offset_bottom = 86.0
-focus_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("CoverStyle")
-theme_override_styles/hover = SubResource("CoverStyle")
-theme_override_styles/pressed = SubResource("CoverStyle")
-text = "LIBRO\nCLICK TO OPEN"
+theme_override_styles/normal = SubResource("StyleBoxTexture_id3lm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbq1q")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wih7f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wih7f")
 
-[node name="OpenSpread" type="PanelContainer" parent="."]
+[node name="OpenSpread" type="PanelContainer" parent="." unique_id=1281218343]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -67,71 +81,73 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("PageStyle")
-visible = false
 
-[node name="OpenContent" type="VBoxContainer" parent="OpenSpread"]
+[node name="OpenContent" type="VBoxContainer" parent="OpenSpread" unique_id=1079643177]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="BookHeader" type="HBoxContainer" parent="OpenSpread/OpenContent"]
+[node name="BookHeader" type="HBoxContainer" parent="OpenSpread/OpenContent" unique_id=766221696]
 layout_mode = 2
 
-[node name="BookTitle" type="Label" parent="OpenSpread/OpenContent/BookHeader"]
+[node name="BookTitle" type="Label" parent="OpenSpread/OpenContent/BookHeader" unique_id=861941055]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
 theme_override_font_sizes/font_size = 15
 text = "FIELD REFERENCE"
 
-[node name="CloseBookButton" type="Button" parent="OpenSpread/OpenContent/BookHeader"]
+[node name="CloseBookButton" type="Button" parent="OpenSpread/OpenContent/BookHeader" unique_id=1618779371]
 unique_name_in_owner = true
 layout_mode = 2
-focus_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "CLOSE"
 
-[node name="BookSpread" type="HBoxContainer" parent="OpenSpread/OpenContent"]
+[node name="BookSpread" type="HBoxContainer" parent="OpenSpread/OpenContent" unique_id=198356878]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 5
 
-[node name="LeftPage" type="PanelContainer" parent="OpenSpread/OpenContent/BookSpread"]
+[node name="LeftPage" type="PanelContainer" parent="OpenSpread/OpenContent/BookSpread" unique_id=966693435]
 custom_minimum_size = Vector2(205, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("PageStyle")
 
-[node name="LeftPageContent" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/LeftPage"]
+[node name="LeftPageContent" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/LeftPage" unique_id=1563323051]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="LeftPageTitle" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent"]
+[node name="LeftPageTitle" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent" unique_id=2142127782]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
 theme_override_font_sizes/font_size = 14
 text = "PAUSE BEFORE YOU STAMP"
 
-[node name="FieldNote" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent"]
+[node name="FieldNote" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent" unique_id=416200641]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
 theme_override_font_sizes/font_size = 11
-text = "1. Check the original source.\n\n2. Look for missing context or absolute promises.\n\n3. Separate evidence from anecdotes."
+text = "1. Check the original source.
+
+2. Look for missing context or absolute promises.
+
+3. Separate evidence from anecdotes."
 autowrap_mode = 2
 
-[node name="BookTabs" type="TabContainer" parent="OpenSpread/OpenContent/BookSpread"]
+[node name="BookTabs" type="TabContainer" parent="OpenSpread/OpenContent/BookSpread" unique_id=1641840238]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/h_separation = 3
-theme_override_constants/v_separation = 3
 theme_override_font_sizes/font_size = 11
+current_tab = 0
 
-[node name="Tactics" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+[node name="Tactics" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=280864188]
 layout_mode = 2
+metadata/_tab_index = 0
 
-[node name="TacticsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Tactics"]
+[node name="TacticsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Tactics" unique_id=354490043]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
@@ -139,10 +155,12 @@ theme_override_font_sizes/font_size = 11
 text = "Watch for miracle-cure promises, false certainty, cherry-picking, fear appeals, and claims that confuse correlation with cause."
 autowrap_mode = 2
 
-[node name="Red Flags" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+[node name="Red Flags" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=5178692]
+visible = false
 layout_mode = 2
+metadata/_tab_index = 1
 
-[node name="RedFlagsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Red Flags"]
+[node name="RedFlagsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Red Flags" unique_id=1361720356]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
@@ -150,10 +168,12 @@ theme_override_font_sizes/font_size = 11
 text = "Absolute guarantees, pressure to share immediately, missing context, unnamed experts, and an anecdote presented as proof are reasons to pause."
 autowrap_mode = 2
 
-[node name="Health Checks" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+[node name="Health Checks" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=1680286849]
+visible = false
 layout_mode = 2
+metadata/_tab_index = 2
 
-[node name="HealthChecksText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Health Checks"]
+[node name="HealthChecksText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Health Checks" unique_id=479313220]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
@@ -161,10 +181,12 @@ theme_override_font_sizes/font_size = 11
 text = "Check the original source, compare more than one reliable public-health reference, and distinguish what is known from what is uncertain."
 autowrap_mode = 2
 
-[node name="Sources" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs"]
+[node name="Sources" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=569042922]
+visible = false
 layout_mode = 2
+metadata/_tab_index = 3
 
-[node name="SourceList" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Sources"]
+[node name="SourceList" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Sources" unique_id=1229091489]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

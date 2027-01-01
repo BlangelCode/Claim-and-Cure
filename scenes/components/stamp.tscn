@@ -1,105 +1,17 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://ctmkemanxalvx"]
 
-[ext_resource type="Script" path="res://scripts/stamp.gd" id="1_stamp"]
+[ext_resource type="Script" uid="uid://c4h77p16itpbl" path="res://scripts/stamp.gd" id="1_stamp"]
+[ext_resource type="Texture2D" uid="uid://cm364f4bhbqc4" path="res://assets/table/stamp_true.png" id="2_r1o7a"]
 
-[sub_resource type="StyleBoxFlat" id="BaseStyle"]
-bg_color = Color(0.2, 0.66, 0.29, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_left = 5
-corner_radius_bottom_right = 5
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-
-[sub_resource type="StyleBoxFlat" id="StemStyle"]
-bg_color = Color(0.7, 0.45, 0.29, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-
-[sub_resource type="StyleBoxFlat" id="GripStyle"]
-bg_color = Color(0.74, 0.49, 0.31, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_left = 30
-corner_radius_bottom_right = 30
-
-[node name="Stamp" type="Control"]
+[node name="Stamp" type="Control" unique_id=354047418]
 custom_minimum_size = Vector2(142, 138)
+layout_mode = 3
+anchors_preset = 0
 focus_mode = 2
-mouse_filter = 0
 script = ExtResource("1_stamp")
 
-[node name="StampBase" type="PanelContainer" parent="."]
+[node name="StampSprite" type="Sprite2D" parent="." unique_id=121422669]
 unique_name_in_owner = true
-offset_left = 7.0
-offset_top = 49.0
-offset_right = 135.0
-offset_bottom = 132.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("BaseStyle")
-
-[node name="StampName" type="Label" parent="StampBase"]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 14
-text = "APPROVE"
-
-[node name="HandleStem" type="PanelContainer" parent="."]
-offset_left = 54.0
-offset_top = 30.0
-offset_right = 88.0
-offset_bottom = 68.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StemStyle")
-
-[node name="HandleGrip" type="PanelContainer" parent="."]
-offset_left = 39.0
-offset_top = 0.0
-offset_right = 103.0
-offset_bottom = 64.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("GripStyle")
-
-[node name="StampMark" type="Label" parent="HandleGrip"]
-unique_name_in_owner = true
-layout_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 20
-text = "A"
-
-[node name="SelectionMarker" type="Label" parent="."]
-unique_name_in_owner = true
-offset_left = 3.0
-offset_top = 120.0
-offset_right = 139.0
-offset_bottom = 138.0
-mouse_filter = 2
-horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 11
-text = "SELECTED"
-visible = false
+position = Vector2(78, 79)
+scale = Vector2(1.6145834, 1.65625)
+texture = ExtResource("2_r1o7a")

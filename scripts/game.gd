@@ -15,7 +15,13 @@ const REQUIRED_CASE_KEYS := [
 	"impact_if_approved",
 ]
 
+const CHARACTER_POOLS_BY_DAY := {
+	1: ["tiktoker", "student-fitness", "reposter"],
+	2: ["grandmother", "uncle", "grandfather"],
+}
+
 var _cases_by_day: Dictionary = {1: [], 2: []}
+var _character_order_by_day: Dictionary = {1: [], 2: []}
 var _current_case: Dictionary = {}
 var _current_day: int = 1
 var _case_index: int = 0
@@ -129,6 +135,11 @@ func _load_cases() -> bool:
 		if truths != 3 or myths != 3:
 			push_error("Day %d must contain three truths and three myths." % day)
 			return false
+
+		var character_order: Array = CHARACTER_POOLS_BY_DAY[day].duplicate()
+		character_order.append_array(CHARACTER_POOLS_BY_DAY[day])
+		character_order.shuffle()
+		_character_order_by_day[day] = character_order
 	return true
 
 
@@ -144,12 +155,11 @@ func _render_case() -> void:
 	_health_label.text = "HEALTH %d" % _health
 	_character_dialogue.show_case(
 		str(_current_case["claim"]),
-		str(_current_case["character"]),
+		str(_character_order_by_day[_current_day][_case_index]),
 		str(_current_case["channel"])
 	)
 	_stamp_zone.text = "SELLO"
 	_stamp_zone.disabled = false
-	_stamp_tray.set_selected("")
 	_stamp_tray.set_disabled(false)
 	_book.set_sources(_current_case.get("source_urls", []))
 	_stamp_zone.grab_focus()
@@ -159,7 +169,6 @@ func _select_stamp(stamp_kind: String) -> void:
 	if _resolved:
 		return
 	_selected_stamp = stamp_kind
-	_stamp_tray.set_selected(stamp_kind)
 	_stamp_zone.text = "SELLO\n%s" % stamp_kind.to_upper()
 
 
@@ -195,7 +204,8 @@ func _resolve_case(stamp_kind: String) -> void:
 		"%s | %s" % [stamp_kind.to_upper(), "CORRECT" if correct else "INCORRECT"],
 		str(_current_case["why_right"] if correct else _current_case["why_wrong"]),
 		str(_current_case["tactic"]),
-		str(_current_case["source"])
+		str(_current_case["source"]),
+		stamp_kind
 	)
 
 	var headline := str(approved_impact["headline"])
