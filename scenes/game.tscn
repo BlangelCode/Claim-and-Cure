@@ -1,45 +1,72 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://qnjq0meirfw3"]
 
-[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://d0mny3kl4chop" path="res://scripts/game.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/components/stamp_zone.tscn" id="2_zone"]
-[ext_resource type="PackedScene" path="res://scenes/components/character_dialogue.tscn" id="3_character"]
-[ext_resource type="PackedScene" path="res://scenes/components/reference_book.tscn" id="4_book"]
-[ext_resource type="PackedScene" path="res://scenes/components/stamp_tray.tscn" id="5_tray"]
+[ext_resource type="PackedScene" uid="uid://deinrc3yavae7" path="res://scenes/components/character_dialogue.tscn" id="3_character"]
+[ext_resource type="PackedScene" uid="uid://c3bht4cevkjrt" path="res://scenes/components/reference_book.tscn" id="4_book"]
+[ext_resource type="PackedScene" uid="uid://cvcjatqgwcnml" path="res://scenes/components/stamp_tray.tscn" id="5_tray"]
 [ext_resource type="PackedScene" path="res://scenes/components/report_overlay.tscn" id="6_report"]
+[ext_resource type="Texture2D" uid="uid://csa1bqtyyhjee" path="res://assets/ui_wood_frame.svg" id="7_wood"]
 
-[sub_resource type="StyleBoxFlat" id="InspectionStyle"]
-bg_color = Color(0.96, 0.94, 0.9, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
+[sub_resource type="StyleBoxFlat" id="HeaderStyle"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.247059, 0.168627, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.741176, 0.541176, 0.313725, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="DeskStyle"]
-bg_color = Color(0.72, 0.47, 0.33, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
+[sub_resource type="StyleBoxFlat" id="StatBadgeStyle"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 3.0
+bg_color = Color(0.34902, 0.25098, 0.180392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.717647, 0.513725, 0.290196, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
-[node name="Game" type="Control"]
+[sub_resource type="StyleBoxTexture" id="InspectionStyle"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+texture = ExtResource("7_wood")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+expand_margin_left = 15.0
+expand_margin_top = 15.0
+expand_margin_right = 15.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="DeskStyle"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+texture = ExtResource("7_wood")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+
+[node name="Game" type="Control" unique_id=1945914036]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -48,25 +75,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_game")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=942428762]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.847, 0.82, 0.773, 1)
 mouse_filter = 2
+color = Color(0.207843, 0.141176, 0.113725, 1)
 
-[node name="MainMargin" type="MarginContainer" parent="."]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1886473192]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 14.0
-offset_right = -20.0
-offset_bottom = -14.0
+offset_left = 12.04541
+offset_top = 8.0
+offset_right = -12.04541
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 0
@@ -74,94 +101,105 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="MainLayout" type="VBoxContainer" parent="MainMargin"]
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=474023699]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="MainMargin/MainLayout"]
-custom_minimum_size = Vector2(0, 48)
+[node name="Header" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=1309573662]
+custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_styles/panel = SubResource("HeaderStyle")
 
-[node name="DayLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+[node name="HeaderRow" type="HBoxContainer" parent="MainMargin/MainLayout/Header" unique_id=478638059]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DayLabel" type="Label" parent="MainMargin/MainLayout/Header/HeaderRow" unique_id=166770894]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_colors/font_color = Color(0.956863, 0.87451, 0.721569, 1)
 theme_override_font_sizes/font_size = 23
 text = "DAY 1"
 
-[node name="ProgressLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+[node name="ProgressLabel" type="Label" parent="MainMargin/MainLayout/Header/HeaderRow" unique_id=1891337455]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_colors/font_color = Color(0.847059, 0.741176, 0.572549, 1)
 theme_override_font_sizes/font_size = 15
 text = "CASE 1 / 6"
 
-[node name="HeaderSpacer" type="Control" parent="MainMargin/MainLayout/Header"]
+[node name="HeaderSpacer" type="Control" parent="MainMargin/MainLayout/Header/HeaderRow" unique_id=2027491566]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TrustLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+[node name="TrustBadge" type="PanelContainer" parent="MainMargin/MainLayout/Header/HeaderRow" unique_id=2111456203]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StatBadgeStyle")
+
+[node name="TrustLabel" type="Label" parent="MainMargin/MainLayout/Header/HeaderRow/TrustBadge" unique_id=1627863475]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.843137, 0.898039, 0.768627, 1)
+theme_override_font_sizes/font_size = 14
 text = "TRUST 50"
 
-[node name="HealthLabel" type="Label" parent="MainMargin/MainLayout/Header"]
+[node name="HealthBadge" type="PanelContainer" parent="MainMargin/MainLayout/Header/HeaderRow" unique_id=1504435127]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StatBadgeStyle")
+
+[node name="HealthLabel" type="Label" parent="MainMargin/MainLayout/Header/HeaderRow/HealthBadge" unique_id=1414150428]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.937255, 0.709804, 0.631373, 1)
+theme_override_font_sizes/font_size = 14
 text = "HEALTH 50"
 
-[node name="InspectionPanel" type="PanelContainer" parent="MainMargin/MainLayout"]
+[node name="InspectionPanel" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=1027498720]
 custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("InspectionStyle")
 
-[node name="InspectionRow" type="HBoxContainer" parent="MainMargin/MainLayout/InspectionPanel"]
+[node name="InspectionRow" type="HBoxContainer" parent="MainMargin/MainLayout/InspectionPanel" unique_id=2069294457]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="StampZone" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" instance=ExtResource("2_zone")]
+[node name="StampZone" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" unique_id=7056825 instance=ExtResource("2_zone")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CharacterDialogue" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" instance=ExtResource("3_character")]
+[node name="CharacterDialogue" parent="MainMargin/MainLayout/InspectionPanel/InspectionRow" unique_id=1592322798 instance=ExtResource("3_character")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="DeskPanel" type="PanelContainer" parent="MainMargin/MainLayout"]
+[node name="DeskPanel" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=1088166635]
 custom_minimum_size = Vector2(0, 224)
 layout_mode = 2
 theme_override_styles/panel = SubResource("DeskStyle")
 
-[node name="DeskRow" type="HBoxContainer" parent="MainMargin/MainLayout/DeskPanel"]
+[node name="DeskRow" type="HBoxContainer" parent="MainMargin/MainLayout/DeskPanel" unique_id=1049561148]
 layout_mode = 2
-theme_override_constants/separation = 12
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.02, 0)
+offset_transform_scale = Vector2(0.88, 0.88)
+offset_transform_visual_only = false
+theme_override_constants/separation = 90
 
-[node name="ReferenceBook" parent="MainMargin/MainLayout/DeskPanel/DeskRow" instance=ExtResource("4_book")]
+[node name="ReferenceBook" parent="MainMargin/MainLayout/DeskPanel/DeskRow" unique_id=1741455178 instance=ExtResource("4_book")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(-70.435, 5.84)
+offset_transform_scale = Vector2(0.92, 0.92)
+offset_transform_visual_only = false
 
-[node name="StampTray" parent="MainMargin/MainLayout/DeskPanel/DeskRow" instance=ExtResource("5_tray")]
+[node name="StampTray" parent="MainMargin/MainLayout/DeskPanel/DeskRow" unique_id=1687742626 instance=ExtResource("5_tray")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ReportOverlay" parent="." instance=ExtResource("6_report")]
+[node name="ReportOverlay" parent="." unique_id=982281469 instance=ExtResource("6_report")]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2

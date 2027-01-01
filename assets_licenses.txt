@@ -1,6 +1,7 @@
 Claim-&-Cure prototype asset inventory
 
 - No external art, audio, fonts, or code assets were added for this prototype.
-- Desk panels, stamps, and portrait placeholders are created from Godot UI controls and GDScript. They are part of this MIT-licensed project.
+- `assets/ui_wood_frame.svg`, `assets/ui_leather.svg`, `assets/ui_parchment.svg`, `assets/ui_stamp_icon.svg`, and `assets/ui_claim_bubble.svg` are original project-made interface artwork. They contain no external assets.
+- Desk panels, stamps, and portrait placeholders are created from Godot UI controls and project assets. They are part of this MIT-licensed project.
 - Existing icon.svg is retained as the application icon and is not used as in-game art. Its provenance/license was not established by this change; verify or replace it before public release.
 - Final character sprites are not included. Create original 96x96 pixel art or record each external asset and its license here before use.

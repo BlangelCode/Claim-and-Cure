@@ -1,51 +1,108 @@
 [gd_scene format=3 uid="uid://deinrc3yavae7"]
 
 [ext_resource type="Script" uid="uid://cylp48h1q6h0x" path="res://scripts/character_dialogue.gd" id="1_character"]
-[ext_resource type="Texture2D" uid="uid://b7eswhusfq8s4" path="res://assets/character_dialogue/bubble-text.png" id="2_qnkcc"]
+[ext_resource type="Texture2D" uid="uid://b0byqw7pyu646" path="res://assets/ui_claim_bubble.svg" id="4_bubble"]
 
 [sub_resource type="StyleBoxFlat" id="OuterStyle"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.95, 0.92, 0.86, 1)
+bg_color = Color(0.529412, 0.34902, 0.231373, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.13, 0.1, 0.08, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.878431, 0.717647, 0.47451, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="PortraitStyle"]
 content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
 content_margin_bottom = 5.0
-bg_color = Color(0.89, 0.83, 0.74, 1)
+bg_color = Color(0.858824, 0.764706, 0.615686, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.13, 0.1, 0.08, 1)
+border_color = Color(0.407843, 0.270588, 0.180392, 1)
 
 [sub_resource type="StyleBoxFlat" id="DialogueStyle"]
-content_margin_left = 55.0
-content_margin_top = 30.0
-content_margin_right = 160.0
-content_margin_bottom = 10.0
-bg_color = Color(0.99, 0.98, 0.94, 1)
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+bg_color = Color(0.960784, 0.913725, 0.811765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.741176, 0.572549, 0.356863, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxTexture" id="SpeechBubbleStyle"]
+content_margin_left = 68.0
+content_margin_top = 22.0
+content_margin_right = 58.0
+content_margin_bottom = 34.0
+texture = ExtResource("4_bubble")
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="ActionButtonStyle"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.501961, 0.32549, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.294118, 0.188235, 0.133333, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ActionButtonHoverStyle"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.611765, 0.439216, 0.278431, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.878431, 0.717647, 0.47451, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="ActionButtonFocusStyle"]
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+bg_color = Color(0.501961, 0.32549, 0.2, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.13, 0.1, 0.08, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_color = Color(0.956863, 0.87451, 0.721569, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="CharacterDialogue" type="PanelContainer" unique_id=178691488]
 custom_minimum_size = Vector2(680, 350)
@@ -94,27 +151,30 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("DialogueStyle")
 
-[node name="Sprite2D" type="Sprite2D" parent="InspectionRow/DialoguePanel" unique_id=1362622527]
-position = Vector2(265.49997, 100)
-scale = Vector2(1.5305554, 1.2555555)
-texture = ExtResource("2_qnkcc")
-
 [node name="DialogueContent" type="VBoxContainer" parent="InspectionRow/DialoguePanel" unique_id=1872190950]
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 8
 
-[node name="IncomingLabel" type="Label" parent="InspectionRow/DialoguePanel/DialogueContent" unique_id=752494646]
+[node name="ClaimBubble" type="PanelContainer" parent="InspectionRow/DialoguePanel/DialogueContent" unique_id=872330323]
+custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_styles/panel = SubResource("SpeechBubbleStyle")
+
+[node name="ClaimBubbleContent" type="VBoxContainer" parent="InspectionRow/DialoguePanel/DialogueContent/ClaimBubble" unique_id=620389327]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="IncomingLabel" type="Label" parent="InspectionRow/DialoguePanel/DialogueContent/ClaimBubble/ClaimBubbleContent" unique_id=752494646]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.588235, 0.423529, 0.247059, 1)
 theme_override_font_sizes/font_size = 13
 text = "INCOMING HEALTH CLAIM"
 
-[node name="ClaimLabel" type="Label" parent="InspectionRow/DialoguePanel/DialogueContent" unique_id=1986335600]
+[node name="ClaimLabel" type="Label" parent="InspectionRow/DialoguePanel/DialogueContent/ClaimBubble/ClaimBubbleContent" unique_id=1986335600]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.247059, 0.172549, 0.129412, 1)
+theme_override_font_sizes/font_size = 20
 text = "Loading claim..."
 autowrap_mode = 2
 
@@ -129,8 +189,8 @@ text = "VERDICT"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.286275, 0.215686, 0.164706, 1)
+theme_override_font_sizes/font_size = 14
 text = "Feedback"
 autowrap_mode = 2
 
@@ -138,7 +198,7 @@ autowrap_mode = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.439216, 0.333333, 0.231373, 1)
 theme_override_font_sizes/font_size = 11
 text = "Tactic"
 autowrap_mode = 2
@@ -147,7 +207,7 @@ autowrap_mode = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.439216, 0.333333, 0.231373, 1)
 theme_override_font_sizes/font_size = 11
 text = "Source"
 autowrap_mode = 2
@@ -157,5 +217,10 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.941176, 0.815686, 1)
 theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("ActionButtonStyle")
+theme_override_styles/pressed = SubResource("ActionButtonStyle")
+theme_override_styles/hover = SubResource("ActionButtonHoverStyle")
+theme_override_styles/focus = SubResource("ActionButtonFocusStyle")
 text = "NEXT CLAIM"

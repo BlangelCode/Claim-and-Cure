@@ -94,6 +94,6 @@ func set_disabled(value: bool) -> void:
 	disabled = value
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if value else Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_NONE if value else Control.FOCUS_ALL
-	modulate = Color("#99938b") if value else Color.WHITE
+	modulate = Color("#e8d8bd") if value else Color.WHITE
 	if value:
 		_cleanup_drag()

@@ -1,48 +1,171 @@
 [gd_scene format=3 uid="uid://c3bht4cevkjrt"]
 
 [ext_resource type="Script" uid="uid://ca4x5aciymhsk" path="res://scripts/reference_book.gd" id="1_book"]
-[ext_resource type="Texture2D" uid="uid://c1t1glkdi7pqy" path="res://assets/table/book.png" id="2_vbq1q"]
+[ext_resource type="Texture2D" uid="uid://c1t1glkdi7pqy" path="res://assets/table/book.png" id="2_book"]
+[ext_resource type="Texture2D" uid="uid://c1d7yuyjo705i" path="res://assets/ui_parchment.svg" id="3_paper"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_id3lm"]
-texture = ExtResource("2_vbq1q")
+[sub_resource type="StyleBoxTexture" id="BookCoverNormal"]
+texture = ExtResource("2_book")
 expand_margin_left = 31.0
 expand_margin_top = 5.0
 expand_margin_right = 31.0
 expand_margin_bottom = 13.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbq1q"]
-texture = ExtResource("2_vbq1q")
+[sub_resource type="StyleBoxTexture" id="BookCoverPressed"]
+texture = ExtResource("2_book")
 expand_margin_left = 31.0
 expand_margin_top = 5.0
 expand_margin_right = 31.0
 expand_margin_bottom = 13.0
 modulate_color = Color(0.52906674, 0.5290667, 0.5290667, 0.99215686)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wih7f"]
-texture = ExtResource("2_vbq1q")
+[sub_resource type="StyleBoxTexture" id="BookCoverHover"]
+texture = ExtResource("2_book")
 expand_margin_left = 31.0
 expand_margin_top = 5.0
 expand_margin_right = 31.0
 expand_margin_bottom = 13.0
 modulate_color = Color(0.7581918, 0.7581918, 0.7581917, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wih7f"]
+[sub_resource type="StyleBoxEmpty" id="BookCoverFocus"]
 
-[sub_resource type="StyleBoxFlat" id="PageStyle"]
-content_margin_left = 7.0
-content_margin_top = 6.0
-content_margin_right = 7.0
-content_margin_bottom = 6.0
-bg_color = Color(0.99, 0.98, 0.94, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.19, 0.16, 0.13, 1)
+[sub_resource type="StyleBoxTexture" id="SpreadStyle"]
+content_margin_left = 37.0
+content_margin_top = 17.0
+content_margin_right = 37.0
+content_margin_bottom = 32.0
+texture = ExtResource("3_paper")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="CloseButtonStyle"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.639216, 0.431373, 0.262745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.392157, 0.270588, 0.168627, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="CloseButtonHoverStyle"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.741176, 0.52549, 0.333333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.392157, 0.270588, 0.168627, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="CloseButtonFocusStyle"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.341176, 0.529412, 0.65098, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="InnerPageStyle"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.956863, 0.909804, 0.807843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.654902, 0.482353, 0.294118, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="TabContentStyle"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="BookTabNormalStyle"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+bg_color = Color(0.858824, 0.768627, 0.615686, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.654902, 0.482353, 0.294118, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BookTabSelectedStyle"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+bg_color = Color(0.992157, 0.941176, 0.823529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.505882, 0.341176, 0.207843, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BookTabHoverStyle"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
+bg_color = Color(0.92549, 0.843137, 0.682353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.654902, 0.482353, 0.294118, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BookTabFocusStyle"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.341176, 0.529412, 0.65098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="ReferenceBook" type="Control" unique_id=285951818]
 custom_minimum_size = Vector2(620, 220)
@@ -66,68 +189,83 @@ offset_bottom = 111.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("StyleBoxTexture_id3lm")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_vbq1q")
-theme_override_styles/hover = SubResource("StyleBoxTexture_wih7f")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_wih7f")
+theme_override_styles/normal = SubResource("BookCoverNormal")
+theme_override_styles/pressed = SubResource("BookCoverPressed")
+theme_override_styles/hover = SubResource("BookCoverHover")
+theme_override_styles/focus = SubResource("BookCoverFocus")
 
 [node name="OpenSpread" type="PanelContainer" parent="." unique_id=1281218343]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.90000004
+offset_top = -9.5
+offset_right = 132.0
+offset_bottom = 19.499985
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("PageStyle")
+theme_override_styles/panel = SubResource("SpreadStyle")
 
 [node name="OpenContent" type="VBoxContainer" parent="OpenSpread" unique_id=1079643177]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 4
 
 [node name="BookHeader" type="HBoxContainer" parent="OpenSpread/OpenContent" unique_id=766221696]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="BookTitle" type="Label" parent="OpenSpread/OpenContent/BookHeader" unique_id=861941055]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 16
 text = "FIELD REFERENCE"
+horizontal_alignment = 1
 
 [node name="CloseBookButton" type="Button" parent="OpenSpread/OpenContent/BookHeader" unique_id=1618779371]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 28)
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 13.505)
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(1, 0.941176, 0.815686, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("CloseButtonStyle")
+theme_override_styles/pressed = SubResource("CloseButtonStyle")
+theme_override_styles/hover = SubResource("CloseButtonHoverStyle")
+theme_override_styles/focus = SubResource("CloseButtonFocusStyle")
 text = "CLOSE"
 
 [node name="BookSpread" type="HBoxContainer" parent="OpenSpread/OpenContent" unique_id=198356878]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 5
+theme_override_constants/separation = 6
 
 [node name="LeftPage" type="PanelContainer" parent="OpenSpread/OpenContent/BookSpread" unique_id=966693435]
-custom_minimum_size = Vector2(205, 0)
+custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("PageStyle")
+theme_override_styles/panel = SubResource("InnerPageStyle")
 
 [node name="LeftPageContent" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/LeftPage" unique_id=1563323051]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 0
 
 [node name="LeftPageTitle" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent" unique_id=2142127782]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
 theme_override_font_sizes/font_size = 14
 text = "PAUSE BEFORE YOU STAMP"
+autowrap_mode = 2
 
 [node name="FieldNote" type="Label" parent="OpenSpread/OpenContent/BookSpread/LeftPage/LeftPageContent" unique_id=416200641]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 13
 text = "1. Check the original source.
 
 2. Look for missing context or absolute promises.
@@ -135,59 +273,140 @@ text = "1. Check the original source.
 3. Separate evidence from anecdotes."
 autowrap_mode = 2
 
-[node name="BookTabs" type="TabContainer" parent="OpenSpread/OpenContent/BookSpread" unique_id=1641840238]
+[node name="TabsArea" type="HBoxContainer" parent="OpenSpread/OpenContent/BookSpread" unique_id=227854470]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="BookTabs" type="TabContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea" unique_id=1641840238]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_styles/panel = SubResource("TabContentStyle")
 current_tab = 0
+tabs_visible = false
 
-[node name="Tactics" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=280864188]
+[node name="Tactics" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs" unique_id=280864188]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="TacticsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Tactics" unique_id=354490043]
+[node name="TacticsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs/Tactics" unique_id=354490043]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 13
 text = "Watch for miracle-cure promises, false certainty, cherry-picking, fear appeals, and claims that confuse correlation with cause."
 autowrap_mode = 2
 
-[node name="Red Flags" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=5178692]
+[node name="Red Flags" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs" unique_id=5178692]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="RedFlagsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Red Flags" unique_id=1361720356]
+[node name="RedFlagsText" type="Label" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs/Red Flags" unique_id=1361720356]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 13
 text = "Absolute guarantees, pressure to share immediately, missing context, unnamed experts, and an anecdote presented as proof are reasons to pause."
 autowrap_mode = 2
 
-[node name="Health Checks" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=1680286849]
+[node name="Health Checks" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs" unique_id=1681840238]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="HealthChecksText" type="Label" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Health Checks" unique_id=479313220]
+[node name="HealthChecksText" type="Label" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs/Health Checks" unique_id=479313220]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.18, 0.16, 0.14, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_font_sizes/font_size = 13
 text = "Check the original source, compare more than one reliable public-health reference, and distinguish what is known from what is uncertain."
 autowrap_mode = 2
 
-[node name="Sources" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs" unique_id=569042922]
+[node name="Sources" type="ScrollContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs" unique_id=569042922]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="SourceList" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/BookTabs/Sources" unique_id=1229091489]
+[node name="SourceList" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabs/Sources" unique_id=1229091489]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="BookTabRail" type="VBoxContainer" parent="OpenSpread/OpenContent/BookSpread/TabsArea" unique_id=1164528418]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/separation = 3
+alignment = 1
+
+[node name="TacticsTabButton" type="Button" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabRail" unique_id=1391223801]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.18, 0.11, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BookTabNormalStyle")
+theme_override_styles/pressed = SubResource("BookTabSelectedStyle")
+theme_override_styles/hover = SubResource("BookTabHoverStyle")
+theme_override_styles/focus = SubResource("BookTabFocusStyle")
+toggle_mode = true
+button_pressed = true
+text = "TACTICS"
+
+[node name="RedFlagsTabButton" type="Button" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabRail" unique_id=1853021542]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.18, 0.11, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BookTabNormalStyle")
+theme_override_styles/pressed = SubResource("BookTabSelectedStyle")
+theme_override_styles/hover = SubResource("BookTabHoverStyle")
+theme_override_styles/focus = SubResource("BookTabFocusStyle")
+toggle_mode = true
+text = "RED FLAGS"
+
+[node name="HealthChecksTabButton" type="Button" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabRail" unique_id=2015689864]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.18, 0.11, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BookTabNormalStyle")
+theme_override_styles/pressed = SubResource("BookTabSelectedStyle")
+theme_override_styles/hover = SubResource("BookTabHoverStyle")
+theme_override_styles/focus = SubResource("BookTabFocusStyle")
+toggle_mode = true
+text = "HEALTH CHECKS"
+
+[node name="SourcesTabButton" type="Button" parent="OpenSpread/OpenContent/BookSpread/TabsArea/BookTabRail" unique_id=1722703496]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.18, 0.11, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.13, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.22, 0.14, 0.08, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("BookTabNormalStyle")
+theme_override_styles/pressed = SubResource("BookTabSelectedStyle")
+theme_override_styles/hover = SubResource("BookTabHoverStyle")
+theme_override_styles/focus = SubResource("BookTabFocusStyle")
+toggle_mode = true
+text = "SOURCES"

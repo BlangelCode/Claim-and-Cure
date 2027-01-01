@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#a96f43"/>
+      <stop offset=".48" stop-color="#895533"/>
+      <stop offset="1" stop-color="#70452e"/>
+    </linearGradient>
+    <radialGradient id="rivet">
+      <stop stop-color="#ffe0a0"/>
+      <stop offset=".5" stop-color="#d9a659"/>
+      <stop offset="1" stop-color="#734629"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="320" fill="url(#wood)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 40 C72 32 111 52 190 42 S332 32 512 45" stroke="#d69a5d" stroke-opacity=".32" stroke-width="3"/>
+    <path d="M0 52 C92 45 129 62 218 53 S370 42 512 56" stroke="#4c3024" stroke-opacity=".27" stroke-width="2"/>
+    <path d="M0 102 C91 90 151 112 233 101 S390 92 512 105" stroke="#d69a5d" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M0 113 C88 105 141 120 222 112 S397 102 512 116" stroke="#4c3024" stroke-opacity=".24" stroke-width="2"/>
+    <path d="M0 178 C65 166 139 188 228 176 S394 168 512 181" stroke="#d69a5d" stroke-opacity=".25" stroke-width="3"/>
+    <path d="M0 191 C90 184 150 201 251 190 S421 181 512 194" stroke="#4c3024" stroke-opacity=".23" stroke-width="2"/>
+    <path d="M0 255 C71 247 126 266 215 254 S378 247 512 260" stroke="#d69a5d" stroke-opacity=".23" stroke-width="2"/>
+    <path d="M0 267 C83 259 147 275 239 266 S403 257 512 271" stroke="#4c3024" stroke-opacity=".26" stroke-width="2"/>
+    <path d="M40 81 C65 67 91 68 112 78 C95 94 69 97 40 81Z" stroke="#4c3024" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M376 218 C401 205 428 207 451 217 C430 233 402 235 376 218Z" stroke="#4c3024" stroke-opacity=".3" stroke-width="2"/>
+  </g>
+  <rect x="8" y="8" width="496" height="304" rx="12" fill="none" stroke="#573724" stroke-width="12"/>
+  <rect x="17" y="17" width="478" height="286" rx="8" fill="none" stroke="#d6a76a" stroke-width="3"/>
+  <rect x="25" y="25" width="462" height="270" rx="5" fill="none" stroke="#593a29" stroke-opacity=".65" stroke-width="2"/>
+  <g fill="url(#rivet)" stroke="#563722" stroke-width="3">
+    <circle cx="29" cy="29" r="9"/>
+    <circle cx="483" cy="29" r="9"/>
+    <circle cx="29" cy="291" r="9"/>
+    <circle cx="483" cy="291" r="9"/>
+  </g>
+  <g fill="#fff0c4" opacity=".55">
+    <circle cx="27" cy="26" r="2.5"/>
+    <circle cx="481" cy="26" r="2.5"/>
+    <circle cx="27" cy="288" r="2.5"/>
+    <circle cx="481" cy="288" r="2.5"/>
+  </g>
+</svg>

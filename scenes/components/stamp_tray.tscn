@@ -1,59 +1,76 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cvcjatqgwcnml"]
 
-[ext_resource type="Script" path="res://scripts/stamp_tray.gd" id="1_tray"]
-[ext_resource type="PackedScene" path="res://scenes/components/stamp.tscn" id="2_stamp"]
+[ext_resource type="Script" uid="uid://ca6umssppk1yg" path="res://scripts/stamp_tray.gd" id="1_tray"]
+[ext_resource type="PackedScene" uid="uid://ctmkemanxalvx" path="res://scenes/components/stamp.tscn" id="2_stamp"]
+[ext_resource type="Texture2D" uid="uid://c1d7yuyjo705i" path="res://assets/ui_parchment.svg" id="3_paper"]
 
-[sub_resource type="StyleBoxFlat" id="TrayStyle"]
-bg_color = Color(0.96, 0.94, 0.9, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+[sub_resource type="StyleBoxTexture" id="TrayStyle"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_paper")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
 
-[node name="StampTray" type="PanelContainer"]
-custom_minimum_size = Vector2(335, 220)
+[node name="StampTray" type="PanelContainer" unique_id=21122357]
+offset_right = 336.0
+offset_bottom = 214.0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("TrayStyle")
 script = ExtResource("1_tray")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=2096880999]
 layout_mode = 2
+offset_transform_visual_only = false
 theme_override_constants/separation = 1
+alignment = 1
 
-[node name="TrayTitle" type="Label" parent="Content"]
+[node name="TrayTitle" type="Label" parent="Content" unique_id=487793687]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 16
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 4.44)
+theme_override_colors/font_color = Color(0.321569, 0.207843, 0.137255, 1)
+theme_override_font_sizes/font_size = 15
 text = "CHOOSE A STAMP"
+horizontal_alignment = 1
 
-[node name="StampRow" type="HBoxContainer" parent="Content"]
+[node name="StampRow" type="HBoxContainer" parent="Content" unique_id=200952913]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 5
+theme_override_constants/separation = 3
 
-[node name="ApproveStamp" parent="Content/StampRow" instance=ExtResource("2_stamp")]
-unique_name_in_owner = true
+[node name="ApproveOption" type="VBoxContainer" parent="Content/StampRow" unique_id=1100996145]
 layout_mode = 2
 size_flags_horizontal = 3
-stamp_kind = "approve"
+theme_override_constants/separation = 0
 
-[node name="BlockStamp" parent="Content/StampRow" instance=ExtResource("2_stamp")]
+[node name="ApproveStamp" parent="Content/StampRow/ApproveOption" unique_id=2131017025 instance=ExtResource("2_stamp")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ApproveCaption" type="Label" parent="Content/StampRow/ApproveOption" unique_id=1542010228]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.27451, 0.419608, 0.270588, 1)
+theme_override_font_sizes/font_size = 11
+text = "APPROVE / GREEN"
+horizontal_alignment = 1
+
+[node name="BlockOption" type="VBoxContainer" parent="Content/StampRow" unique_id=1602035944]
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="BlockStamp" parent="Content/StampRow/BlockOption" unique_id=235468941 instance=ExtResource("2_stamp")]
+unique_name_in_owner = true
+layout_mode = 2
 stamp_kind = "block"
 
-[node name="InputHint" type="Label" parent="Content"]
+[node name="BlockCaption" type="Label" parent="Content/StampRow/BlockOption" unique_id=2087258093]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_colors/font_color = Color(0.607843, 0.25098, 0.227451, 1)
 theme_override_font_sizes/font_size = 11
-text = "Drag to SELLO, or focus a stamp and press Enter/Space."
+text = "DENY / RED"
+horizontal_alignment = 1

@@ -31,8 +31,10 @@ var _trust: int = 50
 var _health: int = 50
 var _daily_correct: int = 0
 var _total_correct: int = 0
-var _day_headline_start: int = 0
-var _headlines: Array[String] = []
+var _day_trust_start: int = 50
+var _day_health_start: int = 50
+var _daily_case_reports: Array[Dictionary] = []
+var _day_reports: Array[Dictionary] = []
 var _report_mode: String = "daily"
 
 @onready var _day_label: Label = %DayLabel
@@ -211,7 +213,16 @@ func _resolve_case(stamp_kind: String) -> void:
 	var headline := str(approved_impact["headline"])
 	if stamp_kind == "block":
 		headline = "CLAIM BLOCKED: " + str(_current_case["claim"])
-	_headlines.append(headline)
+	_daily_case_reports.append({
+		"case_number": _daily_case_reports.size() + 1,
+		"headline": headline,
+		"claim": str(_current_case["claim"]),
+		"verdict": str(_current_case["verdict"]),
+		"stamp": stamp_kind,
+		"correct": correct,
+		"trust_delta": trust_delta,
+		"health_delta": health_delta,
+	})
 
 	_stamp_zone.disabled = true
 	_stamp_tray.set_disabled(true)
@@ -229,67 +240,70 @@ func _advance_case() -> void:
 
 
 func _show_daily_summary() -> void:
-	var day_news: Array[String] = []
-	for index in range(_day_headline_start, _headlines.size()):
-		day_news.append("- " + _headlines[index])
-	var body := "Correct rulings: %d / 6\nTrust: %d\nCommunity health: %d" % [
-		_daily_correct,
-		_trust,
-		_health,
-	]
+	var edition := {
+		"day": _current_day,
+		"cases": _daily_case_reports.duplicate(true),
+		"correct": _daily_correct,
+		"trust": _trust,
+		"trust_delta": _trust - _day_trust_start,
+		"health": _health,
+		"health_delta": _health - _day_health_start,
+	}
+	_day_reports.append(edition)
 	_report_mode = "daily"
+	var editions: Array[Dictionary] = [edition]
 	_show_report_overlay(
-		"DAY %d SUMMARY" % _current_day,
-		body,
-		"NEWS WALL\n" + "\n".join(PackedStringArray(day_news)),
-		"CONTINUE" if _current_day == 1 else "VIEW FINAL REPORT"
+		editions,
+		"DAY %d EDITION  |  %d / 6 CORRECT  |  TRUST %+d  |  HEALTH %+d" % [
+			_current_day,
+			_daily_correct,
+			int(edition["trust_delta"]),
+			int(edition["health_delta"]),
+		],
+		"NEXT DAY" if _current_day == 1 else "NEXT"
 	)
 
 
 func _on_daily_summary_continue() -> void:
-	_close_report_overlay()
 	if _current_day == 1:
+		_close_report_overlay()
 		_current_day = 2
 		_case_index = 0
 		_daily_correct = 0
-		_day_headline_start = _headlines.size()
+		_daily_case_reports.clear()
+		_day_trust_start = _trust
+		_day_health_start = _health
 		_render_case()
 		return
 	_show_final_report()
 
 
 func _show_final_report() -> void:
-	var all_news: Array[String] = []
-	for headline in _headlines:
-		all_news.append("- " + headline)
-	var body := "Correct rulings: %d / 12\nTrust: %d\nCommunity health: %d" % [
-		_total_correct,
-		_trust,
-		_health,
-	]
-	_report_mode = "final"
+	_report_mode = "paired"
 	_show_report_overlay(
-		"FINAL REPORT",
-		body,
-		"NEWS WALL\n" + "\n".join(PackedStringArray(all_news)),
+		_day_reports,
+		"FINAL EDITION  |  12 CASES  |  %d / 12 CORRECT  |  TRUST %d  |  HEALTH %d" % [
+			_total_correct,
+			_trust,
+			_health,
+		],
 		"RETURN TO TITLE"
 	)
 
 
 func _show_report_overlay(
-	title_text: String,
+	editions: Array[Dictionary],
 	summary_text: String,
-	news_text: String,
 	button_text: String
 ) -> void:
 	_report_overlay.visible = true
-	_report_overlay.configure(title_text, summary_text, news_text, button_text)
+	_report_overlay.configure(editions, summary_text, button_text)
 
 
 func _on_report_action() -> void:
 	if _report_mode == "daily":
 		_on_daily_summary_continue()
-	else:
+	elif _report_mode == "paired":
 		_return_to_title()
 
 

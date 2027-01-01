@@ -1,22 +1,66 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/report_overlay.gd" id="1_report"]
+[ext_resource type="Texture2D" path="res://assets/ui_parchment.svg" id="2_paper"]
 
-[sub_resource type="StyleBoxFlat" id="ReportCardStyle"]
-bg_color = Color(0.96, 0.94, 0.9, 1)
-border_color = Color(0.13, 0.1, 0.08, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
+[sub_resource type="StyleBoxTexture" id="ReportCardStyle"]
+texture = ExtResource("2_paper")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
 content_margin_left = 18.0
 content_margin_top = 18.0
 content_margin_right = 18.0
 content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="ReportButtonStyle"]
+bg_color = Color(0.501961, 0.325490, 0.200000, 1.000000)
+border_color = Color(0.294118, 0.188235, 0.133333, 1.000000)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="ReportButtonHoverStyle"]
+bg_color = Color(0.611765, 0.439216, 0.278431, 1.000000)
+border_color = Color(0.878431, 0.717647, 0.474510, 1.000000)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="ReportButtonFocusStyle"]
+bg_color = Color(0.501961, 0.325490, 0.200000, 1.000000)
+border_color = Color(0.956863, 0.874510, 0.721569, 1.000000)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
 
 [node name="ReportOverlay" type="Control"]
 layout_mode = 1
@@ -35,7 +79,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.62)
+color = Color(0.129412, 0.086275, 0.062745, 0.780000)
 mouse_filter = 0
 
 [node name="Center" type="CenterContainer" parent="."]
@@ -47,7 +91,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ReportCard" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(680, 480)
+custom_minimum_size = Vector2(1040, 650)
 layout_mode = 2
 theme_override_styles/panel = SubResource("ReportCardStyle")
 
@@ -59,37 +103,40 @@ theme_override_constants/separation = 10
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 27
-text = "REPORT"
+theme_override_colors/font_color = Color(0.290196, 0.188235, 0.129412, 1.000000)
+theme_override_font_sizes/font_size = 32
+text = "THE HEALTH BULLETIN"
 
 [node name="ReportSummary" type="Label" parent="Center/ReportCard/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 17
-text = "Summary"
+theme_override_colors/font_color = Color(0.376471, 0.274510, 0.192157, 1.000000)
+theme_override_font_sizes/font_size = 14
+text = "DAILY EDITION"
 
 [node name="NewsScroll" type="ScrollContainer" parent="Center/ReportCard/Content"]
 layout_mode = 2
 size_flags_vertical = 3
-custom_minimum_size = Vector2(0, 170)
+custom_minimum_size = Vector2(0, 430)
 
-[node name="ReportNews" type="Label" parent="Center/ReportCard/Content/NewsScroll"]
+[node name="EditionsContainer" type="HBoxContainer" parent="Center/ReportCard/Content/NewsScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.13, 0.1, 0.08, 1)
-theme_override_font_sizes/font_size = 14
-text = "NEWS WALL"
-autowrap_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
 
 [node name="ReportActionButton" type="Button" parent="Center/ReportCard/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 54)
+custom_minimum_size = Vector2(260, 54)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "CONTINUE"
+theme_override_colors/font_color = Color(1.000000, 0.941176, 0.815686, 1.000000)
+theme_override_styles/normal = SubResource("ReportButtonStyle")
+theme_override_styles/hover = SubResource("ReportButtonHoverStyle")
+theme_override_styles/pressed = SubResource("ReportButtonStyle")
+theme_override_styles/focus = SubResource("ReportButtonFocusStyle")
+text = "NEXT"
